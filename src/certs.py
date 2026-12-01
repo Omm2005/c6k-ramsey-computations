@@ -94,5 +94,5 @@ if __name__ == "__main__":
         c, _ = cnf_lemB(k + 3, k + 1); run(f"lemB_{k}", c, out)
     for k in [4, 5, 6]:
         c, _ = cnf_lemB(k + 2, k + 1); run(f"lemB_small_{k}", c, out)
-    for k in [4, 6]:
+    for k in [2, 4, 6, 8, 10]:
         c, _ = cnf_bal(k); run(f"bal_{k}", c, out)
