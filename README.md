@@ -51,7 +51,10 @@ PYTHON=.venv/bin/python DRAT_TRIM=./drat-trim bash run_all.sh --full   # adds th
 ```
 
 `run_all.sh` overwrites `results/` (one log per check) and `certificates/` (CNF formulas and DRAT proofs, gzipped at the end).
-Compare your logs with the committed ones, for example with `git diff results/`. Timings and the number of lazy constraints may differ slightly between machines and solver builds. The SAT/UNSAT outcomes and counts should not.
+Then compare with the committed evidence:
+
+- `shasum -a 256 -c SHA256SUMS` should report `OK` for all 27 certificate files. The solver and `gzip -n` are deterministic, and a rerun on a fresh clone reproduced every certificate byte for byte. The lines for logs that contain timings (`certificates.txt`, `lemma31.txt`, `lemma41_ingredients.txt`, `rsplit.txt`) will fail; that is expected.
+- `git diff results/` should show only timings and, on other solver builds, iteration and lazy-constraint counts. Every SAT/UNSAT outcome and every count in the tables must match.
 
 **Software used for the committed run:** Python 3.13.12; python-sat 1.9.dev25 with CaDiCaL 1.5.3 (`cadical153`) and Glucose 4.1 (`glucose4`); drat-trim (source "Last edit: April 21, 2024", commit `2e3b2dc`); macOS on Apple silicon, single core.
 

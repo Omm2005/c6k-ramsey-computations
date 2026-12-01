@@ -30,16 +30,20 @@ if [ -n "$DT" ]; then
   for f in "$CERT"/*.drat; do
     n=${f%.drat}
     printf '%s: ' "$(basename "$n")"
-    "$DT" "$n.cnf" "$f" -t 600 2>&1 | tr '\r' '\n' | grep -aE '^s (VERIFIED|NOT VERIFIED)$'
+    { "$DT" "$n.cnf" "$f" -t 600 2>&1 || true; } | tr '\r' '\n' | grep -aE '^s (VERIFIED|NOT VERIFIED)$' || echo "no verdict"
   done | tee "$R/drat_trim.txt"
   # negative controls: both must print "s NOT VERIFIED"
   head -c 1500 "$CERT/bip_6_5.drat" > "$CERT/control_truncated.drat"
+  # (drat-trim exits with status 1 when a proof is rejected, so its status is ignored here)
   { printf 'control, truncated proof of bip_6_5: '
-    "$DT" "$CERT/bip_6_5.cnf" "$CERT/control_truncated.drat" 2>&1 | tr '\r' '\n' | grep -aE '^s '
+    { "$DT" "$CERT/bip_6_5.cnf" "$CERT/control_truncated.drat" 2>&1 || true; } | tr '\r' '\n' | grep -aE '^s '
     printf 'control, proof of bip_6_5 checked against bip_5_5: '
-    "$DT" "$CERT/bip_5_5.cnf" "$CERT/bip_6_5.drat" 2>&1 | tr '\r' '\n' | grep -aE '^s '
+    { "$DT" "$CERT/bip_5_5.cnf" "$CERT/bip_6_5.drat" 2>&1 || true; } | tr '\r' '\n' | grep -aE '^s '
   } | tee -a "$R/drat_trim.txt"
   rm -f "$CERT/control_truncated.drat"
+  if grep -E '^(bal|bip|lemB)' "$R/drat_trim.txt" | grep -qv ': s VERIFIED$'; then
+    echo "WARNING: some proof was not verified; see $R/drat_trim.txt"
+  fi
 else
   echo "drat-trim not found; set DRAT_TRIM to check the proofs" | tee "$R/drat_trim.txt"
 fi
@@ -72,5 +76,5 @@ if [ "${1:-}" = "--full" ]; then
 fi
 
 echo "== compressing certificates"
-gzip -9 -f "$CERT"/*.cnf "$CERT"/*.drat
+gzip -9 -n -f "$CERT"/*.cnf "$CERT"/*.drat   # -n: no name/timestamp, so reruns give identical files
 echo "done; outputs are in $R/"
