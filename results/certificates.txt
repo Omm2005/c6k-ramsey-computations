@@ -1,6 +1,6 @@
-bip_5_5: vars=25 clauses=1200 result=SAT time=0.01s
+bip_5_5: vars=25 clauses=1200 result=SAT time=0.00s
 bip_6_5: vars=30 clauses=2400 result=UNSAT time=0.30s proof_lines=51214
-bip_6_6: vars=36 clauses=4800 result=UNSAT time=0.35s proof_lines=60377
+bip_6_6: vars=36 clauses=4800 result=UNSAT time=0.36s proof_lines=60377
 lemB_3: vars=24 clauses=1200 result=UNSAT time=0.00s proof_lines=1203
 lemB_4: vars=35 clauses=4200 result=UNSAT time=0.01s proof_lines=1781
 lemB_5: vars=48 clauses=11760 result=UNSAT time=0.01s proof_lines=2927
@@ -10,5 +10,8 @@ lemB_8: vars=99 clauses=118800 result=UNSAT time=0.06s proof_lines=12421
 lemB_small_4: vars=30 clauses=2400 result=UNSAT time=0.00s proof_lines=1445
 lemB_small_5: vars=42 clauses=7350 result=UNSAT time=0.01s proof_lines=2268
 lemB_small_6: vars=56 clauses=18816 result=UNSAT time=0.01s proof_lines=3860
+bal_2: vars=324 clauses=872 result=UNSAT time=0.00s proof_lines=675
 bal_4: vars=1014 clauses=5484 result=UNSAT time=0.03s proof_lines=5511
 bal_6: vars=2312 clauses=23184 result=UNSAT time=0.32s proof_lines=50175
+bal_8: vars=4410 clauses=73220 result=UNSAT time=1.80s proof_lines=122830
+bal_10: vars=7500 clauses=188664 result=UNSAT time=13.60s proof_lines=273713

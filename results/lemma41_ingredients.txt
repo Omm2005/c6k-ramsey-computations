@@ -5,8 +5,8 @@ unbalanced k=4 mode=proof-noii (K_13, vertex 0 red to k+3): SAT=True; iterations
 unbalanced k=5 mode=proof-redv (K_15, vertex 0 red to k+3): SAT=False; iterations=3, lazy blocks=108, 0.0s
 unbalanced k=5 mode=proof (K_15, vertex 0 red to k+3): SAT=False; iterations=2, lazy blocks=200, 0.1s
 unbalanced k=5 mode=proof-noiii (K_15, vertex 0 red to k+3): SAT=True; iterations=1, lazy blocks=0, 0.0s
-unbalanced k=5 mode=proof-noii (K_15, vertex 0 red to k+3): SAT=False; iterations=26, lazy blocks=5000, 5.1s
+unbalanced k=5 mode=proof-noii (K_15, vertex 0 red to k+3): SAT=False; iterations=26, lazy blocks=5000, 4.9s
 unbalanced k=6 mode=proof-redv (K_17, vertex 0 red to k+3): SAT=False; iterations=3, lazy blocks=242, 0.1s
-unbalanced k=6 mode=proof (K_17, vertex 0 red to k+3): SAT=False; iterations=2, lazy blocks=200, 0.4s
+unbalanced k=6 mode=proof (K_17, vertex 0 red to k+3): SAT=False; iterations=2, lazy blocks=200, 0.3s
 unbalanced k=6 mode=proof-noiii (K_17, vertex 0 red to k+3): SAT=True; iterations=1, lazy blocks=0, 0.0s
-unbalanced k=6 mode=proof-noii (K_17, vertex 0 red to k+3): SAT=False; iterations=50, lazy blocks=9800, 46.8s
+unbalanced k=6 mode=proof-noii (K_17, vertex 0 red to k+3): SAT=False; iterations=50, lazy blocks=9800, 44.5s

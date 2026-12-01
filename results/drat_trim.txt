@@ -1,5 +1,8 @@
+bal_10: s VERIFIED
+bal_2: s VERIFIED
 bal_4: s VERIFIED
 bal_6: s VERIFIED
+bal_8: s VERIFIED
 bip_6_5: s VERIFIED
 bip_6_6: s VERIFIED
 lemB_3: s VERIFIED

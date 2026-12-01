@@ -2,3 +2,5 @@
 Python 3.13.12
 python-sat 1.9.dev25
 Darwin arm64
+Apple M3
+total wall-clock time: 448 s

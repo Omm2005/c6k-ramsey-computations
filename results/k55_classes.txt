@@ -1,0 +1,8 @@
+C6-free colourings with sorted rows: 240
+classes under row/column permutations only: 8
+  + transposition: 4
+  + colour exchange (and transposition): 2
+ZSW G1 (with G2 = complement) : C6-free = True ; class found = True
+ZSW G1' = G1 - x5y4 : C6-free = True ; class found = True
+the two ZSW colourings are non-isomorphic: True
+ZSW colourings cover all classes: True
