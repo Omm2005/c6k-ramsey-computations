@@ -1,0 +1,4 @@
+# Exact environment of the committed run (pip freeze of a fresh venv built from requirements.txt)
+# Python 3.13.12 on macOS (Apple M3). python-sat 1.9.dev25 is a pre-release; pin it exactly.
+python-sat==1.9.dev25
+six==1.17.0

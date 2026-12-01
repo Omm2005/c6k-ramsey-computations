@@ -19,13 +19,13 @@ In the logs, `SAT=False` means the instance is unsatisfiable: no colouring meets
 |---|---|---|
 | Lemma 2.2 (bipartite matching lemma) | [`results/lemma22_enum.txt`](results/lemma22_enum.txt) | `counterexamples to Lemma 2.2 = 0` for (7,5), (8,5), (8,6), (6,4), (6,5), (7,4) |
 | Lemma 2.3 (red path or blue hexagon) | [`results/certificates.txt`](results/certificates.txt), [`results/drat_trim.txt`](results/drat_trim.txt) | `lemB_*` instances `result=UNSAT`, each proof `s VERIFIED` |
-| b(C₆,C₆) ≤ 6 (Remark 2.4) | [`results/bip_enum.txt`](results/bip_enum.txt), [`results/drat_trim.txt`](results/drat_trim.txt) | 240 C₆-free colourings of K₅,₅ and none of K₆,₅, K₅,₆, K₆,₆; `bip_6_5`, `bip_6_6` `s VERIFIED` |
-| Lemma 3.1 (balanced colourings) | [`results/lemma31.txt`](results/lemma31.txt), [`results/drat_trim.txt`](results/drat_trim.txt) | `SAT=False` for k = 2, 4, 6, 8, 10; controls `SAT=True`; `bal_4`, `bal_6` `s VERIFIED` |
+| b(C₆,C₆) ≤ 6 (Remark 2.4) | [`results/bip_enum.txt`](results/bip_enum.txt), [`results/k55_classes.txt`](results/k55_classes.txt), [`results/drat_trim.txt`](results/drat_trim.txt) | 240 C₆-free colourings of K₅,₅ (sorted rows), none of K₆,₅, K₅,₆, K₆,₆; the 240 form 2 classes, exactly the two colourings of Zhang–Sun–Wu, Lemma 2 (`ZSW colourings cover all classes: True`); `bip_6_5`, `bip_6_6` `s VERIFIED` |
+| Lemma 3.1 (balanced colourings) | [`results/lemma31.txt`](results/lemma31.txt), [`results/drat_trim.txt`](results/drat_trim.txt) | `SAT=False` for k = 2, 4, 6, 8, 10; controls `SAT=True`; `bal_2` … `bal_10` `s VERIFIED` |
 | Lemma 4.1 at k = 4, without the proof's structure | [`results/lemma41_full_k4.txt`](results/lemma41_full_k4.txt) | `mode=full ... SAT=False` |
 | The ingredients of the proof of Lemma 4.1 | [`results/lemma41_ingredients.txt`](results/lemma41_ingredients.txt) | `proof-redv` and `proof` give `SAT=False`; the controls `proof-noiii` give `SAT=True` |
 | R(C₆⁴) = 13 and R(C₆²) = 10 | [`results/rsplit.txt`](results/rsplit.txt) | K₁₃ (k=4) UNSAT for r = 6..12 with both solvers; K₁₂ SAT; K₁₀ (k=2) UNSAT; K₉ SAT |
 | Lemma 2.5 (lower bound) | [`results/lemma25.txt`](results/lemma25.txt) | `mono C6^k found: []` for k = 2, 4, 6, 8 |
-| DRAT checker controls | [`results/drat_trim.txt`](results/drat_trim.txt) | a truncated proof and a proof against the wrong formula give `s NOT VERIFIED` (these two lines were run right after the main run, on the same files; `run_all.sh` now runs them too) |
+| DRAT checker controls | [`results/drat_trim.txt`](results/drat_trim.txt) | a truncated proof and a proof against the wrong formula give `s NOT VERIFIED` |
 
 **Integrity.** [`SHA256SUMS`](SHA256SUMS) lists checksums of every result log and certificate. Check them with `shasum -a 256 -c SHA256SUMS`.
 
@@ -39,7 +39,7 @@ gunzip -k certificates/bip_6_5.cnf.gz certificates/bip_6_5.drat.gz
 
 ## Reproduce everything
 
-Requirements: Python 3, a C compiler (only for drat-trim), and about 5 minutes (plus 4–8 minutes for `--full`).
+Requirements: Python 3, a C compiler (only for drat-trim), and about 3 minutes (plus about 4–5 minutes for `--full`; the committed `--full` run took 448 s in total).
 
 ```sh
 git clone https://github.com/Omm2005/c6k-ramsey-computations.git && cd c6k-ramsey-computations
@@ -47,7 +47,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 # optional, to check the DRAT proofs:
 curl -LO https://raw.githubusercontent.com/marijnheule/drat-trim/master/drat-trim.c && cc -O2 -o drat-trim drat-trim.c
 PYTHON=.venv/bin/python DRAT_TRIM=./drat-trim bash run_all.sh          # every check except the slow one
-PYTHON=.venv/bin/python DRAT_TRIM=./drat-trim bash run_all.sh --full   # adds the 4-8 minute search of Lemma 4.1 at k = 4
+PYTHON=.venv/bin/python DRAT_TRIM=./drat-trim bash run_all.sh --full   # adds the 4-5 minute search of Lemma 4.1 at k = 4
 ```
 
 `run_all.sh` overwrites `results/` (one log per check) and `certificates/` (CNF formulas and DRAT proofs, gzipped at the end).
@@ -56,7 +56,9 @@ Then compare with the committed evidence:
 - `shasum -a 256 -c SHA256SUMS` should report `OK` for all 27 certificate files. The solver and `gzip -n` are deterministic, and a rerun on a fresh clone reproduced every certificate byte for byte. The lines for logs that contain timings (`certificates.txt`, `lemma31.txt`, `lemma41_ingredients.txt`, `rsplit.txt`) will fail; that is expected.
 - `git diff results/` should show only timings and, on other solver builds, iteration and lazy-constraint counts. Every SAT/UNSAT outcome and every count in the tables must match.
 
-**Software used for the committed run:** Python 3.13.12; python-sat 1.9.dev25 with CaDiCaL 1.5.3 (`cadical153`) and Glucose 4.1 (`glucose4`); drat-trim (source "Last edit: April 21, 2024", commit `2e3b2dc`); macOS on Apple silicon, single core.
+**Software used for the committed run:** Python 3.13.12; python-sat 1.9.dev25 with CaDiCaL 1.5.3 (`cadical153`) and Glucose 4.1 (`glucose4`); drat-trim (source "Last edit: April 21, 2024", commit `2e3b2dc`). python-sat 1.9.dev25 is a pre-release; [`requirements-lock.txt`](requirements-lock.txt) pins the exact environment (`pip install -r requirements-lock.txt`).
+
+**Hardware and time:** one core of an Apple M3 laptop with 8 GB of memory. The total wall-clock time of the committed `--full` run is recorded at the end of [`results/environment.txt`](results/environment.txt).
 
 ## Layout
 
@@ -67,6 +69,7 @@ Then compare with the committed evidence:
 | `src/rsplit.py` | exhaustive search over colourings of K_n, split by the maximum colour degree r |
 | `src/lemma22_enum.py` | exhaustive enumeration for Lemma 2.2 (no SAT solver) |
 | `src/bip_enum.py` | exhaustive enumeration of 2-colourings of K_{m,n} without a monochromatic C_6 (no SAT solver) |
+| `src/k55_classes.py` | isomorphism classes of those colourings of K_{5,5}, compared with Zhang–Sun–Wu, Lemma 2 |
 | `src/sanity.py` | controls showing that the Lemma 3.1 encoding is not vacuous |
 | `src/exC6.py` | ex(K_{6,6}, C_6) by MaxSAT |
 | `results/*.txt`, `results/run_all_console.log` | logs and console transcript of the run used for the paper |
@@ -113,8 +116,11 @@ drat-trim reports `s VERIFIED` for every UNSAT instance. As controls, it reports
 | Lemma 2.3, (10,8) | `lemB_7` | 80 | 60 480 | UNSAT | 7 891 |
 | Lemma 2.3, (11,9) | `lemB_8` | 99 | 118 800 | UNSAT | 12 421 |
 | Lemma 2.3, (6,5) / (7,6) / (8,7) | `lemB_small_4..6` | 30 / 42 / 56 | 2 400 / 7 350 / 18 816 | UNSAT | 1 445 / 2 268 / 3 860 |
+| Lemma 3.1, k = 2 | `bal_2` | 324 | 872 | UNSAT | 675 |
 | Lemma 3.1, k = 4 | `bal_4` | 1 014 | 5 484 | UNSAT | 5 511 |
 | Lemma 3.1, k = 6 | `bal_6` | 2 312 | 23 184 | UNSAT | 50 175 |
+| Lemma 3.1, k = 8 | `bal_8` | 4 410 | 73 220 | UNSAT | 122 830 |
+| Lemma 3.1, k = 10 | `bal_10` | 7 500 | 188 664 | UNSAT | 273 713 |
 
 The encodings are as follows.
 - **`bip_m_n`:** two clauses per hexagon of K_{m,n} (not all red, not all blue).
@@ -123,9 +129,9 @@ The encodings are as follows.
 
   This is equivalent to "vertex 0 is not the centre of a monochromatic C_6^k". At a balanced vertex, such a copy uses all k+2 neighbours of its colour, so its three far cycle vertices lie in the opposite neighbourhood.
 
-### b(C_6, C_6) ≤ 6 without SAT (`results/bip_enum.txt`)
+### b(C_6, C_6) ≤ 6 without SAT (`results/bip_enum.txt`, `results/k55_classes.txt`)
 
-240 colourings of K_{5,5} with sorted rows have no monochromatic hexagon; K_{6,5}, K_{5,6} and K_{6,6} have none. The upper bound in Zhang–Sun–Wu (Lemma 2 there) relies on a description of the C_6-free colourings of K_{5,5} that is stated without proof. The paper does not use this result (Remark 2.4).
+240 colourings of K_{5,5} with sorted rows have no monochromatic hexagon; K_{6,5}, K_{5,6} and K_{6,6} have none. Up to permuting vertices, exchanging the two parts and exchanging the colours, the 240 form exactly two classes, and these are the two colourings listed by Zhang–Sun–Wu (Lemma 2 there), so their list is complete. Their proof of b(C_6, C_6) ≤ 6 uses this list; we could not find a proof of its completeness there, and this enumeration supplies one by computer. The paper does not use b(C_6, C_6) = 6 (Remark 2.4).
 
 `results/exC6.txt` shows ex(K_{6,6}, C_6) = 18 = 36/2, so a pure edge count cannot give b(C_6, C_6) ≤ 6.
 
@@ -135,7 +141,7 @@ The `bal_k` encoding is UNSAT for every k. As controls (k = 4, 6), it becomes SA
 
 ### Lemma 4.1 (`results/lemma41_ingredients.txt`, `results/lemma41_full_k4.txt`)
 
-- **Statement at k = 4 (`--full`).** Vertex 0 is red to 1..7 in K_13 and every monochromatic C_6^4 is forbidden lazily. The result is UNSAT (231 s in the committed run; up to about 8 minutes on a slower machine). This uses neither Lemma 2.3 nor the case analysis.
+- **Statement at k = 4 (`--full`).** Vertex 0 is red to 1..7 in K_13 and every monochromatic C_6^4 is forbidden lazily. The result is UNSAT (268 s in the committed run). This uses neither Lemma 2.3 nor the case analysis.
 - **Ingredients of the proof (k = 4, 5, 6).** The blue hexagon of Step 2 is fixed (X = {1,2,3}, U = {k+4,k+5,k+6}, vertex 0 = v). The families are:
   - (i) no good hexagon: red, through v, with at most 3 vertices in A_0 = {1,…,k+3}; explicit clauses;
   - (ii) every hexagon vertex has at most k−1 blue neighbours off the hexagon (the hypothesis behind (5));
@@ -164,3 +170,11 @@ This reproduces the author's first, exhaustive computation of R(C_6^4) = 13 (CaD
 ### Lemma 2.5 (`results/lemma25.txt`)
 
 Two red K_{k+2} joined by blue edges have no monochromatic C_6^k for k = 2, 4, 6, 8 (direct search).
+
+## Licence and third-party code
+
+- Code (`src/`, `run_all.sh`): MIT licence, see [`LICENSE`](LICENSE).
+- Data (`results/`, `certificates/`): Creative Commons Attribution 4.0 International (CC BY 4.0), see [`LICENSE-DATA`](LICENSE-DATA).
+- No third-party code is bundled. PySAT (MIT) and its SAT solvers are installed by `pip`; drat-trim (MIT) is downloaded and compiled by you, as shown above.
+
+If you use these computations, please cite the paper.

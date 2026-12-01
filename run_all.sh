@@ -14,14 +14,17 @@ DT=${DRAT_TRIM:-$(command -v drat-trim || true)}
 R=results; CERT=certificates
 mkdir -p "$R" "$CERT"
 
+START=$(date +%s)
 echo "== environment" | tee "$R/environment.txt"
-{ $PY --version; $PY -c "import pysat; print('python-sat', pysat.__version__)"; uname -sm; } | tee -a "$R/environment.txt"
+{ $PY --version; $PY -c "import pysat; print('python-sat', pysat.__version__)"; uname -sm
+  (sysctl -n machdep.cpu.brand_string 2>/dev/null || grep -m1 'model name' /proc/cpuinfo 2>/dev/null || true); } | tee -a "$R/environment.txt"
 
 echo "== Lemma 2.2: exhaustive enumeration"
 for mn in "7 5" "8 5" "8 6" "6 4" "6 5" "7 4"; do $PY src/lemma22_enum.py $mn; done | tee "$R/lemma22_enum.txt"
 
 echo "== b(C6,C6) <= 6: exhaustive enumeration (no SAT)"
 for mn in "5 5" "6 5" "5 6" "6 6"; do $PY src/bip_enum.py $mn; done | tee "$R/bip_enum.txt"
+$PY src/k55_classes.py | tee "$R/k55_classes.txt"
 
 echo "== fixed instances: CNF + DRAT (CaDiCaL 1.5.3)"
 $PY src/certs.py "$CERT" | tee "$R/certificates.txt"
@@ -77,4 +80,5 @@ fi
 
 echo "== compressing certificates"
 gzip -9 -n -f "$CERT"/*.cnf "$CERT"/*.drat   # -n: no name/timestamp, so reruns give identical files
+echo "total wall-clock time: $(( $(date +%s) - START )) s" | tee -a "$R/environment.txt"
 echo "done; outputs are in $R/"
