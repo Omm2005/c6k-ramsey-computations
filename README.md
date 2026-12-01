@@ -34,7 +34,7 @@ In the logs, `SAT=False` means the instance is unsatisfiable: no colouring meets
 ```sh
 curl -LO https://raw.githubusercontent.com/marijnheule/drat-trim/master/drat-trim.c && cc -O2 -o drat-trim drat-trim.c
 gunzip -k certificates/bip_6_5.cnf.gz certificates/bip_6_5.drat.gz
-./drat-trim certificates/bip_6_5.cnf certificates/bip_6_5.drat      # ends with: s VERIFIED
+./drat-trim certificates/bip_6_5.cnf certificates/bip_6_5.drat      # prints the verdict line: s VERIFIED
 ```
 
 ## Reproduce everything
