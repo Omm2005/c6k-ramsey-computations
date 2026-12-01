@@ -1,0 +1,1 @@
+ex(K_{6,6}, C6) = 18  (total edges 36)

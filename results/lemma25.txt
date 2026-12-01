@@ -1,0 +1,4 @@
+lower k=2: two red K_4 + blue K_{4,4} on 8 vertices; mono C6^k found: []
+lower k=4: two red K_6 + blue K_{6,6} on 12 vertices; mono C6^k found: []
+lower k=6: two red K_8 + blue K_{8,8} on 16 vertices; mono C6^k found: []
+lower k=8: two red K_10 + blue K_{10,10} on 20 vertices; mono C6^k found: []

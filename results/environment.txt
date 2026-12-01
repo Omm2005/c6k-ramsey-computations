@@ -1,0 +1,4 @@
+== environment
+Python 3.13.12
+python-sat 1.9.dev25
+Darwin arm64

@@ -1,0 +1,4 @@
+K_{5,5}: mono-C6-free colourings with sorted rows: 240
+K_{6,5}: mono-C6-free colourings with sorted rows: 0
+K_{5,6}: mono-C6-free colourings with sorted rows: 0
+K_{6,6}: mono-C6-free colourings with sorted rows: 0

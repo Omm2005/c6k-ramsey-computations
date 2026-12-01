@@ -1,0 +1,6 @@
+|A|=7 |B|=5: path-free H (sorted rows) = 17454; counterexamples to Lemma 2.2 = 0
+|A|=8 |B|=5: path-free H (sorted rows) = 25594; counterexamples to Lemma 2.2 = 0
+|A|=8 |B|=6: path-free H (sorted rows) = 219752; counterexamples to Lemma 2.2 = 0
+|A|=6 |B|=4: path-free H (sorted rows) = 1592; counterexamples to Lemma 2.2 = 0
+|A|=6 |B|=5: path-free H (sorted rows) = 11299; counterexamples to Lemma 2.2 = 0
+|A|=7 |B|=4: path-free H (sorted rows) = 2298; counterexamples to Lemma 2.2 = 0

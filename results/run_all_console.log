@@ -1,0 +1,109 @@
+== environment
+Python 3.13.12
+python-sat 1.9.dev25
+Darwin arm64
+== Lemma 2.2: exhaustive enumeration
+|A|=7 |B|=5: path-free H (sorted rows) = 17454; counterexamples to Lemma 2.2 = 0
+|A|=8 |B|=5: path-free H (sorted rows) = 25594; counterexamples to Lemma 2.2 = 0
+|A|=8 |B|=6: path-free H (sorted rows) = 219752; counterexamples to Lemma 2.2 = 0
+|A|=6 |B|=4: path-free H (sorted rows) = 1592; counterexamples to Lemma 2.2 = 0
+|A|=6 |B|=5: path-free H (sorted rows) = 11299; counterexamples to Lemma 2.2 = 0
+|A|=7 |B|=4: path-free H (sorted rows) = 2298; counterexamples to Lemma 2.2 = 0
+== b(C6,C6) <= 6: exhaustive enumeration (no SAT)
+K_{5,5}: mono-C6-free colourings with sorted rows: 240
+K_{6,5}: mono-C6-free colourings with sorted rows: 0
+K_{5,6}: mono-C6-free colourings with sorted rows: 0
+K_{6,6}: mono-C6-free colourings with sorted rows: 0
+== fixed instances: CNF + DRAT (CaDiCaL 1.5.3)
+bip_5_5: vars=25 clauses=1200 result=SAT time=0.01s
+bip_6_5: vars=30 clauses=2400 result=UNSAT time=0.30s proof_lines=51214
+bip_6_6: vars=36 clauses=4800 result=UNSAT time=0.35s proof_lines=60377
+lemB_3: vars=24 clauses=1200 result=UNSAT time=0.00s proof_lines=1203
+lemB_4: vars=35 clauses=4200 result=UNSAT time=0.01s proof_lines=1781
+lemB_5: vars=48 clauses=11760 result=UNSAT time=0.01s proof_lines=2927
+lemB_6: vars=63 clauses=28224 result=UNSAT time=0.02s proof_lines=4815
+lemB_7: vars=80 clauses=60480 result=UNSAT time=0.03s proof_lines=7891
+lemB_8: vars=99 clauses=118800 result=UNSAT time=0.06s proof_lines=12421
+lemB_small_4: vars=30 clauses=2400 result=UNSAT time=0.00s proof_lines=1445
+lemB_small_5: vars=42 clauses=7350 result=UNSAT time=0.01s proof_lines=2268
+lemB_small_6: vars=56 clauses=18816 result=UNSAT time=0.01s proof_lines=3860
+bal_4: vars=1014 clauses=5484 result=UNSAT time=0.03s proof_lines=5511
+bal_6: vars=2312 clauses=23184 result=UNSAT time=0.32s proof_lines=50175
+== drat-trim
+bal_4: s VERIFIED
+bal_6: s VERIFIED
+bip_6_5: s VERIFIED
+bip_6_6: s VERIFIED
+lemB_3: s VERIFIED
+lemB_4: s VERIFIED
+lemB_5: s VERIFIED
+lemB_6: s VERIFIED
+lemB_7: s VERIFIED
+lemB_8: s VERIFIED
+lemB_small_4: s VERIFIED
+lemB_small_5: s VERIFIED
+lemB_small_6: s VERIFIED
+== Lemma 3.1: exact SAT encoding, and controls
+balanced k=2 (K_9, d=4): 288 path clauses; SAT=False  [0.0s]
+balanced k=4 (K_13, d=6): 3600 path clauses; SAT=False  [0.0s]
+balanced k=6 (K_17, d=8): 18816 path clauses; SAT=False  [0.3s]
+balanced k=8 (K_21, d=10): 64800 path clauses; SAT=False  [1.3s]
+balanced k=10 (K_25, d=12): 174240 path clauses; SAT=False  [7.7s]
+k=4: regularity only SAT=True; regularity + red-path clauses only SAT=True
+k=6: regularity only SAT=True; regularity + red-path clauses only SAT=True
+== Lemma 4.1: ingredients of the proof
+unbalanced k=4 mode=proof-redv (K_13, vertex 0 red to k+3): SAT=False; iterations=3, lazy blocks=39, 0.0s
+unbalanced k=4 mode=proof (K_13, vertex 0 red to k+3): SAT=False; iterations=2, lazy blocks=200, 0.0s
+unbalanced k=4 mode=proof-noiii (K_13, vertex 0 red to k+3): SAT=True; iterations=1, lazy blocks=0, 0.0s
+unbalanced k=4 mode=proof-noii (K_13, vertex 0 red to k+3): SAT=True; iterations=11, lazy blocks=1934, 0.1s
+unbalanced k=5 mode=proof-redv (K_15, vertex 0 red to k+3): SAT=False; iterations=3, lazy blocks=108, 0.0s
+unbalanced k=5 mode=proof (K_15, vertex 0 red to k+3): SAT=False; iterations=2, lazy blocks=200, 0.1s
+unbalanced k=5 mode=proof-noiii (K_15, vertex 0 red to k+3): SAT=True; iterations=1, lazy blocks=0, 0.0s
+unbalanced k=5 mode=proof-noii (K_15, vertex 0 red to k+3): SAT=False; iterations=26, lazy blocks=5000, 5.1s
+unbalanced k=6 mode=proof-redv (K_17, vertex 0 red to k+3): SAT=False; iterations=3, lazy blocks=242, 0.1s
+unbalanced k=6 mode=proof (K_17, vertex 0 red to k+3): SAT=False; iterations=2, lazy blocks=200, 0.4s
+unbalanced k=6 mode=proof-noiii (K_17, vertex 0 red to k+3): SAT=True; iterations=1, lazy blocks=0, 0.0s
+unbalanced k=6 mode=proof-noii (K_17, vertex 0 red to k+3): SAT=False; iterations=50, lazy blocks=9800, 46.8s
+== search split by maximum colour degree r (CaDiCaL 1.5.3 and Glucose 4.1)
+k=4 n=13 r=6 solver=cadical153: UNSAT  iterations=10 lazy_constraints=1800 time=0.5s
+k=4 n=13 r=7 solver=cadical153: UNSAT  iterations=19 lazy_constraints=3600 time=1.3s
+k=4 n=13 r=8 solver=cadical153: UNSAT  iterations=35 lazy_constraints=6800 time=3.5s
+k=4 n=13 r=9 solver=cadical153: UNSAT  iterations=33 lazy_constraints=6400 time=1.0s
+k=4 n=13 r=10 solver=cadical153: UNSAT  iterations=31 lazy_constraints=6000 time=1.1s
+k=4 n=13 r=11 solver=cadical153: UNSAT  iterations=38 lazy_constraints=7400 time=1.7s
+k=4 n=13 r=12 solver=cadical153: UNSAT  iterations=40 lazy_constraints=7800 time=1.5s
+k=4 n=13 r=6 solver=glucose4: UNSAT  iterations=8 lazy_constraints=1400 time=0.5s
+k=4 n=13 r=7 solver=glucose4: UNSAT  iterations=15 lazy_constraints=2800 time=1.6s
+k=4 n=13 r=8 solver=glucose4: UNSAT  iterations=30 lazy_constraints=5800 time=6.9s
+k=4 n=13 r=9 solver=glucose4: UNSAT  iterations=36 lazy_constraints=7000 time=0.7s
+k=4 n=13 r=10 solver=glucose4: UNSAT  iterations=35 lazy_constraints=6800 time=0.8s
+k=4 n=13 r=11 solver=glucose4: UNSAT  iterations=36 lazy_constraints=7000 time=1.8s
+k=4 n=13 r=12 solver=glucose4: UNSAT  iterations=37 lazy_constraints=7200 time=2.2s
+k=4 n=12 r=6 solver=cadical153: SAT  iterations=1 lazy_constraints=0 time=0.0s
+k=4 n=12 r=7 solver=cadical153: UNSAT  iterations=27 lazy_constraints=5200 time=1.0s
+k=2 n=10 r=5 solver=cadical153: UNSAT  iterations=8 lazy_constraints=1400 time=0.1s
+k=2 n=10 r=6 solver=cadical153: UNSAT  iterations=14 lazy_constraints=2587 time=0.2s
+k=2 n=10 r=7 solver=cadical153: UNSAT  iterations=13 lazy_constraints=2400 time=0.2s
+k=2 n=10 r=8 solver=cadical153: UNSAT  iterations=16 lazy_constraints=2974 time=0.3s
+k=2 n=10 r=9 solver=cadical153: UNSAT  iterations=19 lazy_constraints=3240 time=0.3s
+k=2 n=10 r=5 solver=glucose4: UNSAT  iterations=7 lazy_constraints=1200 time=0.0s
+k=2 n=10 r=6 solver=glucose4: UNSAT  iterations=13 lazy_constraints=2400 time=0.1s
+k=2 n=10 r=7 solver=glucose4: UNSAT  iterations=14 lazy_constraints=2540 time=0.1s
+k=2 n=10 r=8 solver=glucose4: UNSAT  iterations=19 lazy_constraints=3357 time=0.3s
+k=2 n=10 r=9 solver=glucose4: UNSAT  iterations=18 lazy_constraints=3140 time=0.3s
+k=2 n=9 r=4 solver=cadical153: UNSAT  iterations=6 lazy_constraints=956 time=0.0s
+k=2 n=9 r=5 solver=cadical153: UNSAT  iterations=16 lazy_constraints=2076 time=0.1s
+k=2 n=9 r=6 solver=cadical153: UNSAT  iterations=26 lazy_constraints=2068 time=0.1s
+k=2 n=9 r=7 solver=cadical153: SAT  iterations=10 lazy_constraints=1100 time=0.0s
+k=2 n=9 r=8 solver=cadical153: SAT  iterations=11 lazy_constraints=981 time=0.0s
+== Lemma 2.5: the lower-bound colouring
+lower k=2: two red K_4 + blue K_{4,4} on 8 vertices; mono C6^k found: []
+lower k=4: two red K_6 + blue K_{6,6} on 12 vertices; mono C6^k found: []
+lower k=6: two red K_8 + blue K_{8,8} on 16 vertices; mono C6^k found: []
+lower k=8: two red K_10 + blue K_{10,10} on 20 vertices; mono C6^k found: []
+== ex(K_{6,6}, C6)
+ex(K_{6,6}, C6) = 18  (total edges 36)
+== Lemma 4.1 at k = 4, every monochromatic C6^4 forbidden lazily (about 8 minutes)
+unbalanced k=4 mode=full (K_13, vertex 0 red to k+3): SAT=False; iterations=70, lazy blocks=13800, 231.0s
+== compressing certificates
+done; outputs are in results/

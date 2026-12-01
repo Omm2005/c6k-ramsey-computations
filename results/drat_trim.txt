@@ -1,0 +1,15 @@
+bal_4: s VERIFIED
+bal_6: s VERIFIED
+bip_6_5: s VERIFIED
+bip_6_6: s VERIFIED
+lemB_3: s VERIFIED
+lemB_4: s VERIFIED
+lemB_5: s VERIFIED
+lemB_6: s VERIFIED
+lemB_7: s VERIFIED
+lemB_8: s VERIFIED
+lemB_small_4: s VERIFIED
+lemB_small_5: s VERIFIED
+lemB_small_6: s VERIFIED
+control, truncated proof of bip_6_5: s NOT VERIFIED
+control, proof of bip_6_5 checked against bip_5_5: s NOT VERIFIED

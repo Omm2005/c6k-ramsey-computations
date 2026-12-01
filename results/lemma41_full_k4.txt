@@ -1,0 +1,1 @@
+unbalanced k=4 mode=full (K_13, vertex 0 red to k+3): SAT=False; iterations=70, lazy blocks=13800, 231.0s
