@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+drat-trim
+drat-trim.c
+certificates/*.cnf
+certificates/*.drat
