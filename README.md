@@ -10,6 +10,14 @@ Lemma and remark numbers refer to the paper.
 **The proofs in the paper use no computation.** These checks confirm the main statements independently.
 You can inspect the recorded outputs without running anything (next section), or rerun everything with one script (the section after it).
 
+## Lean formalization (`lean/`)
+
+[`lean/`](lean/) holds a machine-checked proof of the paper's results in Lean 4 with Mathlib. It covers Theorem 1.1 (the proof gives R(C₆ᵏ) = 2k+5 for every k ≥ 4, even or odd), Lemmas 2.2, 2.3, 2.5, 3.1 and 4.1, Remarks 4.2 and 4.3 (k = 2) and Corollary 1.2. It contains no computer search and no `sorry`, and every result depends only on Lean's three standard axioms. [`lean/README.md`](lean/README.md) lists the Lean statement of each result and the definitions a reader has to check. To rebuild and re-check everything (Lean kernel replay, plus the independent checker nanoda with `--nanoda`):
+
+```sh
+cd lean && lake exe cache get && bash verify.sh --nanoda
+```
+
 ## No need to run anything: the recorded evidence
 
 Every file in `results/` is the unedited output of the run used for the paper. `results/run_all_console.log` is the full console transcript of that run.
@@ -75,6 +83,7 @@ Then compare with the committed evidence:
 | `results/*.txt`, `results/run_all_console.log` | logs and console transcript of the run used for the paper |
 | `SHA256SUMS` | checksums of all logs and certificates |
 | `certificates/*.cnf.gz`, `*.drat.gz` | the fixed instances and their DRAT proofs |
+| `lean/` | Lean 4 + Mathlib formalization of the paper's proofs (see [`lean/README.md`](lean/README.md)) |
 
 ## Conventions
 
@@ -173,8 +182,8 @@ Two red K_{k+2} joined by blue edges have no monochromatic C_6^k for k = 2, 4, 6
 
 ## Licence and third-party code
 
-- Code (`src/`, `run_all.sh`): MIT licence, see [`LICENSE`](LICENSE).
+- Code (`src/`, `run_all.sh`, `lean/`): MIT licence, see [`LICENSE`](LICENSE).
 - Data (`results/`, `certificates/`): Creative Commons Attribution 4.0 International (CC BY 4.0), see [`LICENSE-DATA`](LICENSE-DATA).
-- No third-party code is bundled. PySAT (MIT) and its SAT solvers are installed by `pip`; drat-trim (MIT) is downloaded and compiled by you, as shown above.
+- No third-party code is bundled. PySAT (MIT) and its SAT solvers are installed by `pip`; drat-trim (MIT) is downloaded and compiled by you, as shown above. Lean and Mathlib (Apache 2.0) are downloaded by `elan` and `lake`.
 
 If you use these computations, please cite the paper.
